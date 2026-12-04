@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Penilaian Mahasiswa</title>
+
+    <style>
+      body {
+        font-family: "Times New Roman", serif;
+        background-color: white;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 25px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 25px;
+        font-size: 18px;
+      }
+
+      th,
+      td {
+        padding: 8px 10px;
+        text-align: left;
+      }
+
+      th {
+        border-top: 2px solid #7895bd;
+        border-bottom: 2px solid #7895bd;
+      }
+
+      tr:nth-child(even) {
+        background-color: #d4e0f0;
+      }
+
+      tr:last-child td {
+        border-bottom: 2px solid #7895bd;
+      }
+
+      .form {
+        margin-top: 35px;
+      }
+
+      input {
+        padding: 9px;
+        margin: 5px;
+        border: 1px solid #aaa;
+        border-radius: 4px;
+      }
+
+      button {
+        padding: 9px 15px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #1d4ed8;
+      }
+
+      #pesan {
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Form Penilaian Mahasiswa</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Input nama</th>
+            <th>Input nilai</th>
+            <th>Hasil</th>
+          </tr>
+        </thead>
+
+        <tbody id="daftar"></tbody>
+      </table>
+
+      <div class="form">
+        <h3>Masukkan Data Mahasiswa</h3>
+
+        <input type="text" id="nama" placeholder="Nama mahasiswa" />
+
+        <input
+          type="number"
+          id="nilai"
+          placeholder="Nilai (0-100)"
+          step="any"
+        />
+
+        <button id="proses">Proses Nilai</button>
+
+        <p id="pesan"></p>
+      </div>
+    </div>
+
+    <script>
+      const nama = document.getElementById("nama");
+      const nilai = document.getElementById("nilai");
+      const daftar = document.getElementById("daftar");
+      const pesan = document.getElementById("pesan");
+
+      function cekKelulusan(nilai) {
+        if (nilai >= 60) {
+          return "Lulus";
+        } else {
+          return "Tidak Lulus";
+        }
+      }
+
+      function prosesNilai() {
+        const namaMahasiswa = nama.value.trim();
+        const nilaiMahasiswa = nilai.value;
+
+        if (namaMahasiswa === "") {
+          pesan.textContent = "Nama wajib diisi!";
+          return;
+        }
+
+        if (nilaiMahasiswa === "") {
+          pesan.textContent = "Nilai wajib diisi!";
+          return;
+        }
+
+        const angka = Number(nilaiMahasiswa);
+
+        if (!Number.isFinite(angka) || angka < 0 || angka > 100) {
+          pesan.textContent = "Nilai harus 0-100!";
+          return;
+        }
+
+        const status = cekKelulusan(angka)
+        const baris = document.createElement("tr");
+        const kolomNama = document.createElement("td");
+        const kolomNilai = document.createElement("td");
+        const kolomHasil = document.createElement("td");
+        kolomNama.textContent = namaMahasiswa;
+        kolomNilai.textContent = angka;
+        kolomHasil.textContent = namaMahasiswa + " — " + angka + " — " + status;
+
+        baris.appendChild(kolomNama);
+        baris.appendChild(kolomNilai);
+        baris.appendChild(kolomHasil);
+
+        daftar.appendChild(baris); 
+        pesan.textContent = "Data mahasiswa berhasil diproses!";
+        nama.value = "";
+        nilai.value = "";
+      }
+      document.getElementById("proses").addEventListener("click", prosesNilai);
+    </script>
+  </body>
+</html>
